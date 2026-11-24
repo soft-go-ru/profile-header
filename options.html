@@ -1,0 +1,59 @@
+<!-- options.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Header</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Profile Header</h1>
+
+      <p class="description">
+        Send a custom profile identifier to selected websites.
+      </p>
+
+      <form id="settingsForm">
+        <label for="profileId">Profile ID</label>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="profileId"
+            placeholder="Example: profile-1"
+            maxlength="128"
+            pattern="[a-zA-Z0-9_\-]+"
+            autocomplete="off"
+            required
+          />
+          <button type="button" id="generateId">Generate</button>
+        </div>
+
+        <p class="hint">
+          Your profile identifier will be sent as X-Profile-ID.
+        </p>
+
+        <label for="domains">Allowed domains</label>
+
+        <textarea
+          id="domains"
+          rows="6"
+          placeholder="example.com"
+          spellcheck="false"
+        ></textarea>
+
+        <p class="hint">Enter one domain per line. HTTPS only.</p>
+
+        <button type="submit" id="saveSettings">Save settings</button>
+
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <footer>Profile Header · Open Source</footer>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
