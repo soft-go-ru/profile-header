@@ -1,11 +1,14 @@
 // background.js
 
 async function updateRules() {
-  const { profileId = "", domains = [] } =
-    await chrome.storage.sync.get({
-      profileId: "",
-      domains: []
-    });
+  const { profileId, domains } = await chrome.storage.sync.get({
+    profileId: "",
+    domains: []
+  });
+
+  const { profileKey } = await chrome.storage.local.get({
+    profileKey: ""
+  });
 
   const existingRules =
     await chrome.declarativeNetRequest.getDynamicRules();
@@ -13,7 +16,10 @@ async function updateRules() {
   const removeRuleIds = existingRules.map(rule => rule.id);
   const addRules = [];
 
-  if (profileId && /^[a-zA-Z0-9_-]{1,128}$/.test(profileId)) {
+  const isValidId = /^[a-zA-Z0-9_-]{1,128}$/.test(profileId);
+  const isValidKey = /^[a-fA-F0-9]{64}$/.test(profileKey);
+
+  if (isValidId && isValidKey) {
     for (const domain of new Set(domains)) {
       if (!/^[a-zA-Z0-9.-]+$/.test(domain)) {
         continue;
@@ -37,6 +43,11 @@ async function updateRules() {
               header: "X-Profile-ID",
               operation: "set",
               value: profileId
+            },
+            {
+              header: "X-Profile-Key",
+              operation: "set",
+              value: profileKey
             }
           ]
         },
@@ -57,15 +68,24 @@ async function updateRules() {
   });
 }
 
+let updateQueue = Promise.resolve();
+
 function refreshRules() {
-  updateRules().catch(console.error);
+  updateQueue = updateQueue
+    .then(updateRules)
+    .catch(() => {
+      console.error("Failed to update profile header rules.");
+    });
 }
 
 chrome.runtime.onInstalled.addListener(refreshRules);
 chrome.runtime.onStartup.addListener(refreshRules);
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === "sync") {
+  if (
+    (areaName === "sync" && (changes.profileId || changes.domains)) ||
+    (areaName === "local" && changes.profileKey)
+  ) {
     refreshRules();
   }
 });

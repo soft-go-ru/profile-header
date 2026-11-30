@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Profile Header",
-  "version": "0.0.1",
-  "description": "Manage custom HTTP headers for individual browser profiles.",
+  "version": "0.0.2",
+  "description": "Send profile identifiers and secret keys to authorized websites.",
   "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
-  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "optional_host_permissions": ["https://*/*"],
   "background": {
     "service_worker": "background.js"
   },

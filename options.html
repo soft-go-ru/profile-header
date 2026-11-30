@@ -12,7 +12,7 @@
       <h1>Profile Header</h1>
 
       <p class="description">
-        Send a custom profile identifier to selected websites.
+        Send a profile identifier and secret key to selected websites.
       </p>
 
       <form id="settingsForm">
@@ -26,6 +26,7 @@
             maxlength="128"
             pattern="[a-zA-Z0-9_\-]+"
             autocomplete="off"
+            spellcheck="false"
             required
           />
           <button type="button" id="generateId">Generate</button>
@@ -33,6 +34,29 @@
 
         <p class="hint">
           Your profile identifier will be sent as X-Profile-ID.
+        </p>
+
+        <label for="profileKey">Profile Key</label>
+
+        <div class="input-group">
+          <input
+            type="password"
+            id="profileKey"
+            placeholder="64-character secret key"
+            minlength="64"
+            maxlength="64"
+            pattern="[a-fA-F0-9]{64}"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <button type="button" id="toggleKey">Show</button>
+          <button type="button" id="generateKey">Generate</button>
+        </div>
+
+        <p class="hint">
+          Your secret key will be sent as X-Profile-Key. The key is stored
+          locally and is not synchronized.
         </p>
 
         <label for="domains">Allowed domains</label>
@@ -44,7 +68,10 @@
           spellcheck="false"
         ></textarea>
 
-        <p class="hint">Enter one domain per line. HTTPS only.</p>
+        <p class="hint">
+          Enter one domain per line. HTTPS only. Only authorize websites you
+          trust with your secret key.
+        </p>
 
         <button type="submit" id="saveSettings">Save settings</button>
 
